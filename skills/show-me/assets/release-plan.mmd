@@ -1,0 +1,10 @@
+gantt
+    %% 示例：按计划替换日期和工期，在 after 后列出必须先完成的任务 ID。
+    title 书目导入上线（示例）
+    dateFormat YYYY-MM-DD
+    axisFormat %m-%d
+    tickInterval 1day
+    实现导入器 :build, 2026-06-01, 3d
+    准备样本 :samples, 2026-06-01, 2d
+    用样本验收 :verify, after build samples, 2d
+    开放导入 :milestone, launch, after verify, 0d

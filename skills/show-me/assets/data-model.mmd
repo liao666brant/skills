@@ -1,0 +1,15 @@
+erDiagram
+    %% 示例：用迁移中定义的主外键、可空性和唯一约束核对两端基数。
+    书目 ||..o{ 馆藏册 : 包含
+    馆藏册 ||..o{ 借阅记录 : 对应
+    书目 {
+        string isbn PK
+    }
+    馆藏册 {
+        string barcode PK
+        string isbn FK
+    }
+    借阅记录 {
+        int loan_id PK
+        string barcode FK
+    }

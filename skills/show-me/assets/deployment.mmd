@@ -1,0 +1,11 @@
+flowchart TD
+    %% 示例：本地 Compose 配置。用目标环境配置中声明的服务和边界替换。
+    subgraph client["浏览器"]
+        page["检索页"]
+    end
+    subgraph compose["本地 Compose 项目"]
+        api["书目 API"]
+        catalog["书目库（PostgreSQL）"]
+    end
+    page -->|HTTP| api
+    api -->|TCP 5432| catalog

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例 · 按 ISBN 查询书目</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Source Sans 3", "Noto Sans CJK SC", system-ui, sans-serif;
+      color: #1b3430;
+      background: #f6f7f2;
+      line-height: 1.6;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 76rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+    h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.8rem); line-height: 1.25; }
+    figure { margin: 2.5rem 0 0; }
+    .map, .boundary { display: grid; align-items: center; gap: .4rem; }
+    .map { grid-template-columns: 1fr auto 2.75fr auto 1fr; }
+    .boundary {
+      position: relative;
+      grid-template-columns: 1fr auto 1fr;
+      border: 2px solid #246354;
+      border-radius: .7rem;
+      padding: 1.7rem 1rem;
+      background: #eaf1ea;
+    }
+    h2 {
+      position: absolute;
+      top: 0;
+      left: 1rem;
+      margin: 0;
+      padding: .12rem .7rem;
+      transform: translateY(-50%);
+      border-radius: .3rem;
+      background: #246354;
+      color: white;
+      font-size: 1rem;
+    }
+    .node {
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid #b7c9bf;
+      border-radius: .4rem;
+      background: white;
+      overflow-wrap: anywhere;
+    }
+    .node strong { font-size: 1.1rem; }
+    .node p { margin: .25rem 0 0; color: #445c53; }
+    .edge { text-align: center; color: #246354; font-size: .82rem; }
+    .edge::after { content: "→"; display: block; font: 1.6rem/1 system-ui, sans-serif; }
+    figcaption { margin: 1.5rem 0; color: #445c53; }
+    @media (max-width: 55rem) {
+      .map, .boundary { grid-template-columns: 1fr; }
+      .boundary { margin-top: .8rem; padding: 1.5rem 1rem 1rem; }
+      .edge { display: flex; align-items: center; justify-content: center; gap: .3rem; }
+      .edge::after { content: "↓"; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>示例 · 按 ISBN 查询书目</h1>
+    <!-- 用入口、模块与数据源替换示例，只把属于同一系统的节点放入 boundary。 -->
+    <figure>
+      <div class="map">
+        <div class="node"><strong>检索页</strong><p>提交读者输入的 ISBN</p></div>
+        <div class="edge">请求</div>
+        <section class="boundary" aria-labelledby="api-name">
+          <h2 id="api-name">书目 API</h2>
+          <div class="node"><strong>书目路由</strong><p>接收请求并转交查询</p></div>
+          <div class="edge">调用</div>
+          <div class="node"><strong>书目查询模块</strong><p>按 ISBN 查找记录</p></div>
+        </section>
+        <div class="edge">读取</div>
+        <div class="node"><strong>书目库</strong><p>保存书名、作者和 ISBN</p></div>
+      </div>
+      <!-- 解释实际连线时，在此注明关键调用所在的文件与符号。 -->
+      <figcaption>箭头从调用方指向依赖方。绿色边框标出书目 API 的两个内部模块。</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

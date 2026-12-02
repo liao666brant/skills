@@ -1,0 +1,5 @@
+flowchart TD
+    %% 示例：用借阅规则中的实际判断条件和处理结果替换两条分支。
+    request["提交借阅申请"] --> available{"有可借的馆藏册？"}
+    available -->|有| lend["登记借出"]
+    available -->|无| decline["提示暂无可借馆藏"]

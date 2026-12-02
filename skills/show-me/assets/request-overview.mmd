@@ -1,0 +1,7 @@
+flowchart TD
+    %% 窄屏示例：保留发起方、查询动作和返回结果，逐条调用留在详图。
+    page["检索页提交 ISBN"] --> lookup["书目 API 查询书目库"]
+    lookup -->|找到记录| ok["200 书目详情"]
+    lookup -->|没有记录| missing["404 未找到"]
+    ok --> response["检索页收到响应"]
+    missing --> response

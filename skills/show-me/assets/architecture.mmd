@@ -1,0 +1,11 @@
+flowchart TD
+    %% 示例：按 ISBN 查询书目。用实际入口、模块和调用方向替换示例。
+    page["检索页"]
+    subgraph api["书目 API"]
+        route["书目路由"]
+        lookup["书目查询模块"]
+    end
+    catalog["书目库"]
+    page --> route
+    route --> lookup
+    lookup -->|读取| catalog

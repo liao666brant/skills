@@ -1,0 +1,10 @@
+stateDiagram-v2
+    %% 示例：按借阅记录的状态值命名节点，在箭头上标出触发变更的事件。
+    state "借阅中" as Active
+    state "已逾期" as Overdue
+    state "已归还" as Returned
+    [*] --> Active : 登记借出
+    Active --> Returned : 按期还书
+    Active --> Overdue : 超过到期日
+    Overdue --> Returned : 逾期还书
+    Returned --> [*]

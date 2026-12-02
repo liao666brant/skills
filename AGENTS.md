@@ -55,7 +55,7 @@ flowchart TD
 | Skill 开发 | `optimize-agent-instructions` | 依据行为证据优化指令负担、触发与加载方式，保持用途和交付契约 | [SKILL.md](skills/optimize-agent-instructions/SKILL.md) |
 | Skill 开发 | `skill-doctor` | 从真实本地 Agent 会话评估效率、代码质量、流程遵从与表达详略并生成报告 | [SKILL.md](skills/skill-doctor/SKILL.md)、`scripts/`、`scorers/`、`references/`、`assets/` |
 | 多模态 | `image-analyzer` | 按任务范围直读图片或通过视觉代理分析，完整分析与交接保留五节描述 | [SKILL.md](skills/image-analyzer/SKILL.md) |
-| 多模态 | `show-me` | 显式调用时用 Mermaid、代码结构草图或聚焦 HTML 图解主题 | [SKILL.md](skills/show-me/SKILL.md)、`agents/openai.yaml` |
+| 多模态 | `show-me` | 显式调用时根据材料生成 HTML 图解，设计或修复 Mermaid 概览，并附 HTML 链接和绝对路径 | [SKILL.md](skills/show-me/SKILL.md)、`references/`（代码取证、选图、排错）、`assets/`（HTML 与 Mermaid 模板）、`agents/openai.yaml` |
 | 工程质量 | `code-review` | 只读审查未提交或指定基线后的变更，分别核对仓库规范与需求 | [SKILL.md](skills/code-review/SKILL.md)、`agents/openai.yaml` |
 | 工程质量 | `simplify` | 保持行为不变地简化代码，改善可读性，默认聚焦近期改动 | [SKILL.md](skills/simplify/SKILL.md) |
 | 工程质量 | `review-fix-goal` | 显式触发后审查、修复、验证至问题清零，复用有效证据并经确认提交/推送 | [SKILL.md](skills/review-fix-goal/SKILL.md)、`agents/openai.yaml`、`references/commit.md`、`references/review.md` |

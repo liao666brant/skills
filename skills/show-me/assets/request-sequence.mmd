@@ -1,0 +1,14 @@
+sequenceDiagram
+    %% 宽屏时序示例。按实际调用核对参与者及返回分支。
+    participant Page as 检索页
+    participant Api as 书目 API
+    participant Catalog as 书目库
+    Page->>Api: GET /books/{isbn}
+    Api->>Catalog: 按 ISBN 查询
+    alt 找到书目
+        Catalog-->>Api: 书目记录
+        Api-->>Page: 200 书目详情
+    else 没有匹配项
+        Catalog-->>Api: 空结果
+        Api-->>Page: 404 未找到
+    end

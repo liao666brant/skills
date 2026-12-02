@@ -18,7 +18,7 @@
 | [update-skill](skills/update-skill/SKILL.md) | 创建或改进通用 Agent Skill 的结构、触发描述与工作流指令 |
 | [optimize-agent-instructions](skills/optimize-agent-instructions/SKILL.md) | 审计和优化 Skill、AGENTS.md 等指令，保留功能契约并减少无关上下文 |
 | [unslop](skills/unslop/SKILL.md) | 显式调用时清除文本中的 AI 腔、套话和机械结构，保留自然语气与作者个性 |
-| [show-me](skills/show-me/SKILL.md) | 显式调用时用精简图示、代码结构草图和 HTML 解释复杂主题 |
+| [show-me](skills/show-me/SKILL.md) | 显式调用时生成 HTML 图解，可设计和修复 Mermaid 概览，回复附 HTML 链接和文件绝对路径。[查看图解模板](skills/show-me/references/templates.md) |
 | [index-project](skills/index-project/SKILL.md)  | 创建 AGENTS.md 项目与模块索引，代码变更影响索引时主动同步 |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | 为 Agent 编写低上下文负担、触发清晰且过程稳定的指令文档 |
 | [ux-writing](skills/ux-writing/SKILL.md) | 用户可见文案与文档的清晰度、一致性与时效性检查 |
@@ -36,6 +36,9 @@
 - `update-skill`：中文化并适配自 [warpdotdev/common-skills 的 update-skill](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills/update-skill)，原作者 Denver Technologies, Inc.，遵循 MIT 许可。
 - `unslop`：中文化并适配自 [Cursor plugins 的 pstack/unslop](https://github.com/cursor/plugins/tree/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop)，原作者 Lauren Tan，遵循 MIT 许可。
 - `show-me`：中文化并适配自 [HumanLayer skills 的 show-me](https://github.com/humanlayer/skills/tree/bba9d13ab34f0a87f1cc33df4dd196372393ddfc/plugins/show-me/skills/show-me)，原作者 HumanLayer，遵循 MIT 许可。
+  - Mermaid 选图与排版参考 Magnus Hedemark 的 [mermaid-diagrams](https://github.com/magnus919/agent-skills/tree/88e8841c278b24a3070773c76ea4d591b5e034ed/mermaid-diagrams)，遵循 [MIT 许可](https://github.com/magnus919/agent-skills/blob/88e8841c278b24a3070773c76ea4d591b5e034ed/LICENSE.md)。
+  - Mermaid 编写与排错参考 Mermaid.js for Agents contributors 的 [mermaid-diagrams](https://github.com/henryennis/mermaid-js-for-agents/tree/ca41585818e5b8eb2ff753644afd45e1f95ad2dc/skills/mermaid-diagrams)，遵循 [MIT 许可](https://github.com/henryennis/mermaid-js-for-agents/blob/ca41585818e5b8eb2ff753644afd45e1f95ad2dc/LICENSE)。
+  - 从代码和配置推导图中关系的方法参考 Rick Hightower 的 [design-doc-mermaid 指南](https://github.com/SpillwaveSolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/references/guides/code-to-diagram/README.md)，上游[声明 MIT 许可](https://github.com/SpillwaveSolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/.claude-plugin/plugin.json)。
 - `writing-for-agents`：中文化并适配自 [mattpocock/skills 的 writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents)，原作者 Matt Pocock，遵循 MIT 许可。
 - `clear-writing`：整合本仓库的 `writing-for-agents`、`ux-writing` 和 `unslop`。保留上述来源与作者归属；`writing-for-agents`、`unslop` 部分遵循 MIT 许可，`ux-writing` 部分遵循 Apache-2.0 许可。
 
@@ -92,8 +95,9 @@ skills/
     │       └── openai.yaml
     ├── show-me/
     │   ├── SKILL.md
-    │   └── agents/
-    │       └── openai.yaml
+    │   ├── agents/openai.yaml
+    │   ├── references/          # 代码取证、Mermaid 选图与修复、模板目录
+    │   └── assets/              # Mermaid 源码与离线 HTML 布局
     ├── index-project/
     │   ├── SKILL.md
     │   └── references/          # first-index.md / incremental-index.md

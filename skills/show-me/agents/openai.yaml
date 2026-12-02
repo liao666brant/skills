@@ -1,5 +1,5 @@
 interface:
   display_name: "图解说明"
-  short_description: "用精简图示、代码结构草图和 HTML 帮助理解当前主题"
+  short_description: "生成 HTML 图解，设计、排版或修复消息中的 Mermaid 概览"
 policy:
   allow_implicit_invocation: false

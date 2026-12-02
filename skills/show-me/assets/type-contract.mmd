@@ -1,0 +1,12 @@
+classDiagram
+    %% 示例：用源码中实际注入的接口、实现及调用的方法替换示例类型。
+    class Catalog {
+        <<interface>>
+        +findByISBN(isbn)
+    }
+    class SqlCatalog {
+        +findByISBN(isbn)
+    }
+    class BookLookup
+    BookLookup ..> Catalog : 调用
+    SqlCatalog ..|> Catalog : 实现

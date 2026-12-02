@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>引入缓存后，哪次书目查询还要读库？</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Source Sans 3", "Noto Sans CJK SC", system-ui, sans-serif;
+      line-height: 1.6;
+      color: #1b3430;
+      background: #f6f7f2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 62rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.75rem); line-height: 1.25; text-wrap: balance; }
+    header p { max-width: 41rem; margin: 1rem 0 2rem; color: #445c53; }
+    section { padding: 1.25rem 0; border-top: 1px solid #b7c9bf; }
+    h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+    dl > div { border-inline-start: 3px solid #aab6ab; padding: .75rem 1rem; background: white; }
+    dl > div:last-child { border-color: #246354; background: #e7efe8; }
+    dt { color: #445c53; font-size: .875rem; }
+    dd { margin: .3rem 0 0; overflow-wrap: anywhere; }
+    @media (max-width: 38rem) {
+      dl { grid-template-columns: 1fr; gap: .35rem; }
+      dl > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: .4rem; }
+      dt { padding-top: .1rem; }
+      dd { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 替换为实际变更、两版共用的输入和条件，列出对应实现或变更记录。 -->
+    <header>
+      <h1>引入缓存后，哪次书目查询还要读库？</h1>
+      <p>示例中，读者用同一书号（ISBN）查两次，加缓存后<strong>只有第一次需要查数据库</strong>。这本书已收录，第一次查时缓存为空，第二次查时上次保存的记录仍然有效。</p>
+    </header>
+
+    <!-- 每组使用同一输入，把两种实现的动作配对放在一起。 -->
+    <section>
+      <h2>首次查询</h2>
+      <dl>
+        <div><dt>改动前</dt><dd>从书目库读取记录，返回给读者。</dd></div>
+        <div><dt>改动后</dt><dd>先查缓存。未命中时读取书目库，将记录写入缓存并返回。</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2>再次查询</h2>
+      <dl>
+        <div><dt>改动前</dt><dd>再次读取书目库，返回同一条记录。</dd></div>
+        <div><dt>改动后</dt><dd>缓存命中，直接返回其中的记录。</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

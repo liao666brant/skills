@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一次 ISBN 查询的往返</title>
+  <style>
+    :root { color: #1b3430; background: #f6f7f2; font: 100%/1.6 "Source Sans 3", "Noto Sans CJK SC", system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 48rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.25; }
+    figure { margin: 1.75rem 0 0; }
+    .scroll { overflow-x: auto; }
+    .sequence { min-width: calc(var(--lanes) * 6.5rem); }
+    .participants { display: grid; grid-template-columns: repeat(var(--lanes), minmax(0, 1fr)); text-align: center; font-weight: 650; }
+    .participants span { margin-inline: .2rem; border-bottom: 2px solid #246354; padding-bottom: .4rem; overflow-wrap: anywhere; }
+    .messages {
+      list-style: none;
+      margin: 0;
+      padding: .6rem 0 1.5rem;
+      background-image: linear-gradient(to right, transparent calc(50% - .5px), #b7c9bf calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+      background-size: calc(100% / var(--lanes)) 100%;
+    }
+    .messages li {
+      /* 每条泳道分成两个半列，第 n 条生命线位于第 2n 条网格线上。 */
+      display: grid;
+      grid-template-columns: repeat(calc(var(--lanes) * 2), minmax(0, 1fr));
+    }
+    .message {
+      grid-row: 1;
+      grid-column: calc(var(--from) * 2) / calc(var(--to) * 2);
+      padding: 1rem .2rem .25rem;
+      border-bottom: 2px solid #246354;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .return .message { border-bottom-style: dashed; }
+    .messages li::after {
+      content: "";
+      grid-row: 1;
+      grid-column: calc(var(--to) * 2);
+      place-self: end start;
+      border-block: 4px solid transparent;
+      border-left: 7px solid #246354;
+      /* 箭尖锚定接收方，向左发送时让箭头围绕尖端翻转。 */
+      --direction: clamp(-1, calc(var(--to) - var(--from)), 1);
+      transform-origin: left center;
+      transform: translateY(calc(50% - 1px)) scaleX(var(--direction)) translateX(-100%);
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    figcaption { margin-top: .75rem; color: #445c53; }
+    code { font-family: "IBM Plex Mono", monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>一次 ISBN 查询的往返</h1>
+    <p>示例中，检索页调用 <code>GET /books/{isbn}</code> 查询一本已收录的书。沿时间向下读，实线表示调用，虚线表示返回。</p>
+    <figure>
+      <div class="scroll" role="region" aria-label="书目查询时序" tabindex="0">
+        <!-- 设置泳道总数，按从左到右的顺序列出参与者。 -->
+        <div class="sequence" style="--lanes: 3">
+          <div class="participants" aria-hidden="true"><span>检索页</span><span>书目 API</span><span>书目库</span></div>
+          <!-- from、to 填两个不同的列号，从 1 开始。return 标记返回。改动参与者时同步更新读屏文本。 -->
+          <ol class="messages" role="list">
+            <li style="--from: 1; --to: 2"><span class="message"><span class="sr-only">检索页请求书目 API，</span>提交 ISBN</span></li>
+            <li style="--from: 2; --to: 3"><span class="message"><span class="sr-only">书目 API 请求书目库，</span>按 ISBN 查询</span></li>
+            <li style="--from: 3; --to: 2" class="return"><span class="message"><span class="sr-only">书目库返回给书目 API，</span>书目记录</span></li>
+            <li style="--from: 2; --to: 1" class="return"><span class="message"><span class="sr-only">书目 API 返回给检索页，</span>200 书目详情</span></li>
+          </ol>
+        </div>
+      </div>
+      <!-- 用实际返回分支补充主线，并在这里附上对应的处理函数或请求追踪记录。 -->
+      <figcaption>如果查不到这本书，第三步返回空结果，第四步返回 <code>404</code>。</figcaption>
+    </figure>
+  </main>
+</body>
+</html>
