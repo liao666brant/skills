@@ -1,29 +1,33 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "index-project": {
       "source": "liao666brant/skills",
+      "commit": "dcc62acc7e521da656f15d7af86adbe6824538f4",
       "sourceType": "github",
       "skillPath": "skills/index-project/SKILL.md",
-      "computedHash": "2d374b6dcd907e058b39cc97e75fe843e5a309eb69e61dced24be69308c6c3f6"
+      "computedHash": "b5e944abc1f23b6dc9a4127f577f312ff8c4f36e8211b382d1c4b45d7159837f"
     },
     "optimize-agent-instructions": {
       "source": "liao666brant/skills",
+      "commit": "dcc62acc7e521da656f15d7af86adbe6824538f4",
       "sourceType": "github",
       "skillPath": "skills/optimize-agent-instructions/SKILL.md",
-      "computedHash": "47cb2f52e55910dd088d9263a4774eb3a29f1e961fd512f2c9cb573cc0080041"
+      "computedHash": "fc220acb1f63e215b531c1f4952a73d28b12f98199894e24a2c2ccc4dd090bb4"
     },
     "skill-doctor": {
       "source": "liao666brant/skills",
+      "commit": "dcc62acc7e521da656f15d7af86adbe6824538f4",
       "sourceType": "github",
       "skillPath": "skills/skill-doctor/SKILL.md",
-      "computedHash": "b85627909de1ba7b202245fb6776a247a6d823e88a31024cf1964c3d3360bf8d"
+      "computedHash": "607d7476cd5d02712271030957ced5823a978d5b714758648008f4ab464dd3a5"
     },
     "update-skill": {
       "source": "liao666brant/skills",
+      "commit": "dcc62acc7e521da656f15d7af86adbe6824538f4",
       "sourceType": "github",
       "skillPath": "skills/update-skill/SKILL.md",
-      "computedHash": "5520ae6f5d7f6ba79e1223ac485f6edbdda3de52d5e538d99584eb45c73bf997"
+      "computedHash": "9234dd054c91e74f235fc4fad90544bb5e2bdc1e53c779ae24ada37a3812fc1a"
     }
   }
 }
