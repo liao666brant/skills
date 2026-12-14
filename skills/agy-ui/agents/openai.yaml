@@ -1,0 +1,5 @@
+interface:
+  display_name: "委派 UI 实现"
+  short_description: "自动委派 agy 实现界面，可指定设计 Skill，主智能体负责业务逻辑和验收"
+policy:
+  allow_implicit_invocation: true

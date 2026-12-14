@@ -37,6 +37,7 @@ flowchart TD
     catalog --> git["Git"]
     catalog --> authoring["Skill 开发"]
     catalog --> multimodal["多模态"]
+    catalog --> ui["界面开发"]
     catalog --> quality["工程质量"]
     catalog --> context["项目上下文"]
     catalog --> wsl["WSL"]
@@ -56,6 +57,7 @@ flowchart TD
 | Skill 开发 | `skill-doctor` | 从真实本地 Agent 会话评估效率、代码质量、流程遵从与表达详略并生成报告 | [SKILL.md](skills/skill-doctor/SKILL.md)、`scripts/`、`scorers/`、`references/`、`assets/` |
 | 多模态 | `image-analyzer` | 按任务范围直读图片或通过视觉代理分析，完整分析与交接保留五节描述 | [SKILL.md](skills/image-analyzer/SKILL.md) |
 | 多模态 | `show-me` | 显式调用时根据材料生成 HTML 图解，设计或修复 Mermaid 概览，并附 HTML 链接和绝对路径 | [SKILL.md](skills/show-me/SKILL.md)、`references/`（代码取证、选图、排错）、`assets/`（HTML 与 Mermaid 模板）、`agents/openai.yaml` |
+| 界面开发 | `agy-ui` | 自动委派 agy 实现界面布局、样式、交互和动效，可指定设计 Skill，主智能体负责集成与验收 | [SKILL.md](skills/agy-ui/SKILL.md)、`agents/openai.yaml` |
 | 工程质量 | `code-review` | 只读审查未提交或指定基线后的变更，分别核对仓库规范与需求 | [SKILL.md](skills/code-review/SKILL.md)、`agents/openai.yaml` |
 | 工程质量 | `revise` | 修复审查问题，在 `simplify` 精简前后分别使用 `code-review` 复审 | [SKILL.md](skills/revise/SKILL.md)、`agents/openai.yaml` |
 | 工程质量 | `simplify` | 保持行为不变地简化代码，改善可读性，默认聚焦近期改动 | [SKILL.md](skills/simplify/SKILL.md) |

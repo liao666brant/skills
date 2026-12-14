@@ -17,6 +17,11 @@
       "skills": ["image-analyzer", "show-me"]
     },
     {
+      "title": "界面开发",
+      "description": "用户界面与交互实现相关技能",
+      "skills": ["agy-ui"]
+    },
+    {
       "title": "工程质量",
       "description": "代码审查与质量保障相关技能",
       "skills": ["code-review", "revise", "simplify", "review-fix-goal", "scoped-change"]

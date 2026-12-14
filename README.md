@@ -11,6 +11,7 @@
 | [git-commit](skills/git-commit/SKILL.md)    | 智能 Git 提交：conventional commits、自动语言检测、可指定语言     |
 | [commit-zh](skills/commit-zh/SKILL.md)     | 中文 Git 提交：分析变更并生成中文 conventional commit message     |
 | [image-analyzer](skills/image-analyzer/SKILL.md) | 分析图片并支持视觉任务，主模型不能读图时使用可用视觉模型   |
+| [agy-ui](skills/agy-ui/SKILL.md) | 自动通过 agy-staff 委派 agy 实现界面布局、样式、交互和动效，可指定设计 Skill |
 | [code-review](skills/code-review/SKILL.md) | 默认审查未提交改动，也可双轴审查指定基线后的仓库规范与需求实现   |
 | [revise](skills/revise/SKILL.md) | 修复审查问题，调用 `code-review` 复审，经 `simplify` 精简后再次复审 |
 | [simplify](skills/simplify/SKILL.md) | 保持行为不变地简化代码，改善可读性，默认聚焦近期改动 |
@@ -29,6 +30,7 @@
 
 ## 来源与许可
 
+- `agy-ui` 调用 Keli 的 [agy-staff](https://github.com/keli-wen/agy-staff) 插件，插件遵循 [MIT 许可](https://github.com/keli-wen/agy-staff/blob/master/LICENSE)。
 - `simplify`：中文化并优化自 [oh-my-opencode-slim 随附的 simplify](https://github.com/alvinunreal/oh-my-opencode-slim/blob/2fc0ea82d1a529f1f105513603d8a0847826c112/src/skills/simplify/SKILL.md)，原技能来自 Addy Osmani 的 [code-simplification](https://github.com/addyosmani/agent-skills/blob/f1f6fbf3981076da73455bf3b754f5864208a93d/skills/code-simplification/SKILL.md)，遵循 [MIT 许可](https://github.com/addyosmani/agent-skills/blob/be4e44a9fbc5e8df0beaefadbb28bd22ee61cc39/LICENSE)。
 - `optimize-agent-instructions`：整理自本仓库的指令优化实践，参考 Eric Provencher 的 [Rethinking skills and prompts for GPT-6 Astra](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra)。
 - `ux-writing`：改编自 [scarletkc/agents 的 ux-writing](https://github.com/scarletkc/agents/tree/8e149b335e963954e9c4bafba00eedbd7de060ed/skills/ux-writing)，原作者 [scarletkc](https://github.com/scarletkc)，遵循 Apache-2.0 许可。
@@ -51,6 +53,10 @@ npx skills add liao666brant/skills -g
 
 `skills` CLI 会自动发现仓库 `skills/` 下的所有技能，并按当前 agent 写入对应的用户级 skills 目录（Claude Code、Codex、OpenCode 等），一套技能多端通用。
 
+使用 `agy-ui` 前，需准备 Node.js 和已登录的 Antigravity CLI（`agy`），并在目标宿主中[安装并启用 agy-staff](https://github.com/keli-wen/agy-staff#install)。agy 会调用外部模型并直接修改工作区。混合任务中，主智能体负责业务逻辑、接口和最终验收。
+
+主动调用时，可在需求中指定 [agy 能读取的设计 Skill](https://antigravity.google/docs/skills/)。例如，在 Codex 中输入 `$agy-ui 使用 gemini-frontend-design 实现登录页`，在 Claude Code 中输入 `/agy-ui 使用 design-taste-frontend 重新设计首页`。指定的技能不可用时，agy 会报告原因并暂停相关界面改动。未指定时仍按原流程自动委派。
+
 ## 目录结构
 
 ```
@@ -63,6 +69,10 @@ skills/
     │   └── SKILL.md
     ├── image-analyzer/
     │   └── SKILL.md
+    ├── agy-ui/
+    │   ├── SKILL.md
+    │   └── agents/
+    │       └── openai.yaml
     ├── code-review/
     │   ├── SKILL.md
     │   └── agents/
