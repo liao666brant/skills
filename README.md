@@ -12,6 +12,7 @@
 | [commit-zh](skills/commit-zh/SKILL.md)     | 中文 Git 提交：分析变更并生成中文 conventional commit message     |
 | [image-analyzer](skills/image-analyzer/SKILL.md) | 分析图片并支持视觉任务，主模型不能读图时使用可用视觉模型   |
 | [code-review](skills/code-review/SKILL.md) | 默认审查未提交改动，也可双轴审查指定基线后的仓库规范与需求实现   |
+| [revise](skills/revise/SKILL.md) | 修复审查问题，调用 `code-review` 复审，经 `simplify` 精简后再次复审 |
 | [simplify](skills/simplify/SKILL.md) | 保持行为不变地简化代码，改善可读性，默认聚焦近期改动 |
 | [review-fix-goal](skills/review-fix-goal/SKILL.md) | 自包含的跨宿主审查修复闭环，最终复审清零后中文提交并推送       |
 | [skill-doctor](skills/skill-doctor/SKILL.md) | 基于本地真实 Agent 会话评估技能效果并生成改进报告 |
@@ -63,6 +64,10 @@ skills/
     ├── image-analyzer/
     │   └── SKILL.md
     ├── code-review/
+    │   ├── SKILL.md
+    │   └── agents/
+    │       └── openai.yaml
+    ├── revise/
     │   ├── SKILL.md
     │   └── agents/
     │       └── openai.yaml
