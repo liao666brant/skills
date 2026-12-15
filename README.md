@@ -12,9 +12,9 @@
 | [commit-zh](skills/commit-zh/SKILL.md)     | 中文 Git 提交：分析变更并生成中文 conventional commit message     |
 | [image-analyzer](skills/image-analyzer/SKILL.md) | 分析图片并支持视觉任务，主模型不能读图时使用可用视觉模型   |
 | [agy-ui](skills/agy-ui/SKILL.md) | 自动调用 Antigravity CLI（agy）实现界面布局、样式、交互和动效，可指定设计 Skill |
-| [code-review](skills/code-review/SKILL.md) | 默认审查未提交改动，也可双轴审查指定基线后的仓库规范与需求实现   |
-| [revise](skills/revise/SKILL.md) | 修复审查问题，调用 `code-review` 复审，经 `simplify` 精简后再次复审 |
-| [simplify](skills/simplify/SKILL.md) | 保持行为不变地简化代码，改善可读性，默认聚焦近期改动 |
+| [code-review](skills/code-review/SKILL.md) | 只读审查未提交或指定基线后的代码变更，也可在实现前审查 OpenSpec 的需求覆盖、设计与任务一致性及过度设计 |
+| [revise](skills/revise/SKILL.md) | 按审查意见修复代码或修订 OpenSpec 变更，在 `simplify` 精简前后分别用 `code-review` 复审 |
+| [simplify](skills/simplify/SKILL.md) | 保持行为不变地简化近期代码，或在保留需求与验收标准的前提下精简 OpenSpec 设计和任务 |
 | [review-fix-goal](skills/review-fix-goal/SKILL.md) | 自包含的跨宿主审查修复闭环，最终复审清零后中文提交并推送       |
 | [skill-doctor](skills/skill-doctor/SKILL.md) | 基于本地真实 Agent 会话评估技能效果并生成改进报告 |
 | [update-skill](skills/update-skill/SKILL.md) | 创建或改进通用 Agent Skill 的结构、触发描述与工作流指令 |
@@ -56,6 +56,8 @@ npx skills add liao666brant/skills -g
 
 主动调用时，可在需求中指定 [agy 能读取的设计 Skill](https://antigravity.google/docs/skills/)。例如，在 Codex 中输入 `$agy-ui 使用 gemini-frontend-design 实现登录页`，在 Claude Code 中输入 `/agy-ui 使用 design-taste-frontend 重新设计首页`。指定的技能不可用时，agy 会报告原因并暂停相关界面改动。未指定时仍按原流程自动委派。
 
+在同一会话中生成 OpenSpec 变更后，直接调用 `$code-review` 即可检查需求遗漏、设计与任务一致性及过度设计，无需附加提示词。审查只输出报告。需要修订时调用 `$revise`，只需精简时调用 `$simplify`。这两个操作都只修改当前变更文档，不实施任务。单独安装 `revise` 时，请确保配套的 `code-review` 和 `simplify` 也支持规格处理。
+
 ## 目录结构
 
 ```
@@ -74,6 +76,9 @@ skills/
     │       └── openai.yaml
     ├── code-review/
     │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── code-review.md
+    │   │   └── spec-review.md
     │   └── agents/
     │       └── openai.yaml
     ├── revise/

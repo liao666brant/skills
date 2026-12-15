@@ -58,9 +58,9 @@ flowchart TD
 | 多模态 | `image-analyzer` | 按任务范围直读图片或通过视觉代理分析，完整分析与交接保留五节描述 | [SKILL.md](skills/image-analyzer/SKILL.md) |
 | 多模态 | `show-me` | 显式调用时根据材料生成 HTML 图解，设计或修复 Mermaid 概览，并附 HTML 链接和绝对路径 | [SKILL.md](skills/show-me/SKILL.md)、`references/`（代码取证、选图、排错）、`assets/`（HTML 与 Mermaid 模板）、`agents/openai.yaml` |
 | 界面开发 | `agy-ui` | 自动委派 agy 实现界面布局、样式、交互和动效，可指定设计 Skill，主智能体负责集成与验收 | [SKILL.md](skills/agy-ui/SKILL.md)、`agents/openai.yaml` |
-| 工程质量 | `code-review` | 只读审查未提交或指定基线后的变更，分别核对仓库规范与需求 | [SKILL.md](skills/code-review/SKILL.md)、`agents/openai.yaml` |
-| 工程质量 | `revise` | 修复审查问题，在 `simplify` 精简前后分别使用 `code-review` 复审 | [SKILL.md](skills/revise/SKILL.md)、`agents/openai.yaml` |
-| 工程质量 | `simplify` | 保持行为不变地简化代码，改善可读性，默认聚焦近期改动 | [SKILL.md](skills/simplify/SKILL.md) |
+| 工程质量 | `code-review` | 只读审查代码或实现前的 OpenSpec 变更，分别核对仓库规范与需求 | [SKILL.md](skills/code-review/SKILL.md)、[代码审查](skills/code-review/references/code-review.md)、[规格审查](skills/code-review/references/spec-review.md)、`agents/openai.yaml` |
+| 工程质量 | `revise` | 按审查意见修复代码或修订规格，在 `simplify` 精简前后分别使用 `code-review` 复审 | [SKILL.md](skills/revise/SKILL.md)、`agents/openai.yaml` |
+| 工程质量 | `simplify` | 保持行为不变地简化代码，或保留需求与验收标准精简规格、设计和任务 | [SKILL.md](skills/simplify/SKILL.md) |
 | 工程质量 | `review-fix-goal` | 显式触发后审查、修复、验证至问题清零，复用有效证据并经确认提交/推送 | [SKILL.md](skills/review-fix-goal/SKILL.md)、`agents/openai.yaml`、`references/commit.md`、`references/review.md` |
 | 工程质量 | `scoped-change` | 界定请求的正确变更边界，避免遗漏或范围扩张 | [SKILL.md](skills/scoped-change/SKILL.md) |
 | 项目上下文 | `index-project` | 创建项目与模块索引，代码变更影响索引时主动同步；以单份状态快照保留续扫断点 | [SKILL.md](skills/index-project/SKILL.md)、`references/first-index.md`、`references/incremental-index.md` |
