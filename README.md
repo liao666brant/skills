@@ -19,12 +19,12 @@
 | [skill-doctor](skills/skill-doctor/SKILL.md) | 基于本地真实 Agent 会话评估技能效果并生成改进报告 |
 | [update-skill](skills/update-skill/SKILL.md) | 创建或改进通用 Agent Skill 的结构、触发描述与工作流指令 |
 | [optimize-agent-instructions](skills/optimize-agent-instructions/SKILL.md) | 审计和优化 Skill、AGENTS.md 等指令，保留功能契约并减少无关上下文 |
-| [unslop](skills/unslop/SKILL.md) | 显式调用时清除文本中的 AI 腔、套话和机械结构，保留自然语气与作者个性 |
+| [unslop](skills/unslop/SKILL.md) | 显式调用时去除 AI 腔，删去套话、刻意的金句和强行升华，保留作者的语气、情绪、观点和具体细节 |
 | [show-me](skills/show-me/SKILL.md) | 显式调用时生成 HTML 图解，可设计和修复 Mermaid 概览，回复附 HTML 链接和文件绝对路径。[查看图解模板](skills/show-me/references/templates.md) |
 | [index-project](skills/index-project/SKILL.md)  | 创建 AGENTS.md 项目与模块索引，代码变更影响索引时主动同步 |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | 为 Agent 编写低上下文负担、触发清晰且过程稳定的指令文档 |
 | [ux-writing](skills/ux-writing/SKILL.md) | 用户可见文案与文档的清晰度、一致性与时效性检查 |
-| [clear-writing](skills/clear-writing/SKILL.md) | 统一人类文档、Agent 文档与文案写作，清理套话并核对事实、执行条件和产品输出 |
+| [clear-writing](skills/clear-writing/SKILL.md) | 起草、润色或审查文章、消息、文案、文档和 Agent 指令，保留作者的语气、观点和细节，核对事实、执行条件与产品输出 |
 | [scoped-change](skills/scoped-change/SKILL.md) | 界定变更边界，避免超范围改动与遗漏必要位置 |
 | [wsl-windows-image](skills/wsl-windows-image/SKILL.md) | WSL 中读取 Windows 图片：自动转换 /mnt/<盘符>/ 路径并读图            |
 
@@ -37,12 +37,13 @@
 - `skill-doctor`：中文化并适配自 [warpdotdev/common-skills 的 skill-doctor](https://github.com/warpdotdev/common-skills/tree/7c4eb852de8d7c3e68c81802e1c59db9a611f914/.agents/skills/skill-doctor)，原作者 Denver Technologies, Inc.，遵循 MIT 许可。
 - `update-skill`：中文化并适配自 [warpdotdev/common-skills 的 update-skill](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills/update-skill)，原作者 Denver Technologies, Inc.，遵循 MIT 许可。
 - `unslop`：中文化并适配自 [Cursor plugins 的 pstack/unslop](https://github.com/cursor/plugins/tree/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop)，原作者 Lauren Tan，遵循 MIT 许可。
+  - 中文改写参考 [DeepSeek Harness 写作规范](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/.agents/skills/dsh-prose-standard/SKILL.md)中保留完整原意、按语境判断用词和恢复必要细节的原则。该规范采用 [MIT 许可](https://github.com/deepseek-ai/deepseek-harness/blob/d87fa15ef2c744cab21b4684eb7bd3d882c36a39/LICENSE)。
 - `show-me`：中文化并适配自 [HumanLayer skills 的 show-me](https://github.com/humanlayer/skills/tree/bba9d13ab34f0a87f1cc33df4dd196372393ddfc/plugins/show-me/skills/show-me)，原作者 HumanLayer，遵循 MIT 许可。
   - Mermaid 选图与排版参考 Magnus Hedemark 的 [mermaid-diagrams](https://github.com/magnus919/agent-skills/tree/88e8841c278b24a3070773c76ea4d591b5e034ed/mermaid-diagrams)，遵循 [MIT 许可](https://github.com/magnus919/agent-skills/blob/88e8841c278b24a3070773c76ea4d591b5e034ed/LICENSE.md)。
   - Mermaid 编写与排错参考 Mermaid.js for Agents contributors 的 [mermaid-diagrams](https://github.com/henryennis/mermaid-js-for-agents/tree/ca41585818e5b8eb2ff753644afd45e1f95ad2dc/skills/mermaid-diagrams)，遵循 [MIT 许可](https://github.com/henryennis/mermaid-js-for-agents/blob/ca41585818e5b8eb2ff753644afd45e1f95ad2dc/LICENSE)。
   - 从代码和配置推导图中关系的方法参考 Rick Hightower 的 [design-doc-mermaid 指南](https://github.com/SpillwaveSolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/references/guides/code-to-diagram/README.md)，上游[声明 MIT 许可](https://github.com/SpillwaveSolutions/design-doc-mermaid/blob/c36d83503d2ba9c1e51638dc2d8a34758a377dea/.claude-plugin/plugin.json)。
 - `writing-for-agents`：中文化并适配自 [mattpocock/skills 的 writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents)，原作者 Matt Pocock，遵循 MIT 许可。
-- `clear-writing`：整合本仓库的 `writing-for-agents`、`ux-writing` 和 `unslop`。保留上述来源与作者归属；`writing-for-agents`、`unslop` 部分遵循 MIT 许可，`ux-writing` 部分遵循 Apache-2.0 许可。
+- `clear-writing`：整合本仓库的 `writing-for-agents`、`ux-writing` 和 `unslop`，中文写作也参考上文列出的 DeepSeek Harness 写作规范。保留上述来源与作者归属。`writing-for-agents`、`unslop` 部分遵循 MIT 许可，`ux-writing` 部分遵循 Apache-2.0 许可。
 
 ## 安装
 

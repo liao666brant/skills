@@ -1,5 +1,5 @@
 interface:
   display_name: "去除 AI 腔"
-  short_description: "清除文本中的 AI 套话和机械结构，保留原意与自然语气"
+  short_description: "删去套话、机械句式和刻意的金句，保留作者的语气、情绪、观点和具体细节"
 policy:
   allow_implicit_invocation: false
